@@ -11,7 +11,6 @@ declare global {
   }
 }
 
-// valida que el JWT sea válido
 export function authMiddleware(
   req: Request,
   res: Response,

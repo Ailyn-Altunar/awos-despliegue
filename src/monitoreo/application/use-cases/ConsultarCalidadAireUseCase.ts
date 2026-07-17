@@ -1,6 +1,7 @@
 import type { ClimaServicePort } from "../../domain/repository/AirQualityServicePort";
 import type { AireRepository } from "../../domain/repository/AireRepository";
 import type { AireRegistro } from "../../domain/models/AireRegistro";
+import { AppError } from "../../../shared/domain/errors/AppError";
 
 export class ConsultarCalidadAire {
   constructor(
@@ -11,13 +12,13 @@ export class ConsultarCalidadAire {
   async ejecutar(cityId: number, userId: number): Promise<AireRegistro> {
     const ciudad = await this.aireRepo.buscarCiudadPorId(cityId);
     if (!ciudad) {
-      throw new Error("Ciudad no encontrada");
+      throw new AppError("Ciudad no encontrada", 404);
     }
 
     const datos = await this.climaService.obtenerClima(ciudad.latitude, ciudad.longitude);
 
     if (!datos) {
-      throw new Error("El servicio del clima no está disponible en este momento");
+      throw new AppError("El servicio del clima no está disponible en este momento", 503);
     }
 
     const descripcion = this.traducirWeathercode(datos.weathercode);
