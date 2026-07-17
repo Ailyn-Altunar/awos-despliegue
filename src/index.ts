@@ -10,10 +10,13 @@ import monitoreoRouter from "./monitoreo/infrastructure/routes/monitoreoRouter";
 import { errorHandler } from "./shared/infrastructure/http/middlewares/errorHandler";
 
 const app  = express();
-const PORT = process.env["PORT"] ?? 3000;
+const PORT = process.env["PORT"] ?? 3001;
 
-
-app.use(cors({ origin: "*" }));
+app.use(cors({
+  origin: process.env["FRONTEND_URL"] ?? "http://localhost:3000",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
 
 app.use(express.json());
 
